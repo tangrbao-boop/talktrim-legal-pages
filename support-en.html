@@ -22,45 +22,59 @@ margin:0 0 28px;letter-spacing:-.025em}h2{font-size:21px;line-height:1.5;margin:
 p{margin:0 0 20px}ul{padding-left:24px}li{margin-bottom:16px}code{font-family:ui-monospace,monospace;
 font-size:.9em}footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
 .skip{position:absolute;left:16px;top:-80px;background:var(--paper);padding:8px}
-.skip:focus{top:8px}@media(max-width:480px){header,main,footer{padding:20px}body{font-size:16px}}</style>
+.skip:focus{top:8px}@media(max-width:480px){header,main,footer{padding:20px}body{font-size:16px}}
+.glance{margin:0 0 24px;padding:18px 22px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px}
+.glance h2{margin:0 0 8px}.glance ul{margin:0}.glance li{margin-bottom:6px}.glance li:last-child{margin-bottom:0}</style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header><span class="brand">TalkTrim</span><nav aria-label="Page navigation">
 <a href="privacy-en.html">Privacy Policy</a><a href="support-en.html">Support</a>
 <a href="support-zh.html" lang="zh-Hans">中文</a></nav></header>
-<main id="content"><article data-source-sha256="de4808d87ab457115105d549f019bfb4693b03f6ec9179c0075128bd805506b7">
+<main id="content"><article>
 <h1>TalkTrim Support</h1>
+<aside class="glance" aria-labelledby="at-a-glance">
+<h2 id="at-a-glance">At a Glance</h2>
+<ul>
+<li><strong>Original video, audio, and complete FCPXML files stay on your Mac.</strong> TalkTrim never uploads these files to AI services.</li>
+<li><strong>You choose the AI service.</strong> Your Mac’s Keychain stores your API key. The key authenticates requests to your chosen service. Before each generation, TalkTrim asks you to approve sending captions and the information it needs to suggest cuts.</li>
+<li><strong>Try it free for 14 days with no automatic charge.</strong> Full Unlock is a one-time purchase with no subscription. AI providers bill separately.</li>
+<li><strong>Supports FCPXML 1.9–1.15.</strong> Export a supported spoken-word project with existing captions from Final Cut Pro.</li>
+</ul>
+</aside>
 <p>Last updated: December 3, 2026.</p>
 <p>Operator: Zhaolu Wang (individual developer)</p>
 <p>Support and privacy contact: <a rel="noreferrer" href="mailto:6666699999@live.com">6666699999@live.com</a></p>
-<h2>Supported use</h2>
-<p>TalkTrim is a macOS app for preparing reviewable Final Cut Pro spoken-word rough-cut suggestions. It requires macOS 14.0 or later. TalkTrim imports supported FCPXML 1.9–1.15 projects exported from Final Cut Pro. Use one Project, one Primary Storyline, one main spoken-word video with its own audio, and corresponding existing captions. It does not turn arbitrary video imports into automatic completed edits and does not perform speech recognition. Caption Segmentation is a separate local feature for existing captions; it does not call AI or automatically decide what content to delete.</p>
-<h2>AI and connections</h2>
-<p>Configure third-party remote AI services with your own API key. Provider usage charges are separate from TalkTrim. Model Management lets you add service accounts and test connections or discover models where implemented; some services require manual model-ID entry. Configuration, discovery, or a successful connection does not establish production rough-cut support or editing quality.</p>
-<p>Production rough cuts can continue to use the existing DeepSeek connection, which defaults to <code>https://api.deepseek.com</code>. You can also explicitly select a configured built-in or custom service and its model, such as Alibaba Model Studio’s <code>qwen-plus</code>. Production rough cuts require OpenAI-compatible Chat Completions. Remote endpoints use HTTPS and Bearer authentication. A custom OpenAI-compatible service on your Mac can use a loopback address such as <code>localhost</code> over HTTP or HTTPS. An API key is optional for that route. DeepSeek appears alongside other providers in the service list.</p>
+<h2>Getting started</h2>
+<p>TalkTrim requires macOS 14.0 or later. It accepts supported FCPXML 1.9–1.15 documents and bundles exported from Final Cut Pro. Use a single Project, one Primary Storyline, and one main spoken-word video with its own audio and existing captions. TalkTrim works from existing captions and has no speech-to-text feature. You do not need a TalkTrim account.</p>
+<p>Caption Segmentation works with existing captions on your Mac without AI. You decide which parts to remove.</p>
+<h2>Setting up AI</h2>
+<p>The built-in options are DeepSeek, Zhipu AI, Volcengine Ark, Alibaba Cloud Model Studio, Moonshot AI (Kimi), MiniMax, Baidu Qianfan, Tencent Cloud Hunyuan, OpenAI, Anthropic Claude, Google Gemini, and xAI. You can also set up a custom OpenAI-compatible service.</p>
+<p>Go to Settings → AI &amp; Models → Model Management, choose a service, and add an account. Use your own API key for a remote service. For Alibaba Cloud Model Studio, choose the region for your account and key, check the HTTPS address, enter the key, and keep or add <code>qwen-plus</code>. You can manage keys, addresses, and tests from each account, including the initial DeepSeek account.</p>
+<p>Choose the account and model you want under Production Rough Cut Account and Model. For example, you can choose <code>qwen-plus</code> on Alibaba Cloud Model Studio. Saving, refreshing, or testing an account leaves your production selection as it is. Rough-cut generation requires OpenAI-compatible Chat Completions. Remote addresses use HTTPS and <code>Authorization: Bearer</code> authentication. A custom service on this Mac can use a loopback address such as <code>localhost</code> over HTTP or HTTPS, with an optional API key. If you leave your selection as it is, TalkTrim keeps your existing DeepSeek setup. Its default is <code>https://api.deepseek.com</code> with <code>/chat/completions</code>. If something fails, TalkTrim keeps the selected account and service.</p>
+<p>The request and any key used to authenticate go to the address in use. An official address goes to its provider. At a custom address, the operator receives the request and may forward it to other services. Check the actual address, operator, region, and terms. A provider name, a region label, or a compatible protocol cannot identify who runs a custom address or which terms apply.</p>
+<p>Connection tests and model refreshes contact the address configured for that account and send any key required for authentication. A test may fetch a model list or send a sample instruction and model settings. It sends no project captions. The Anthropic Claude preset tests through the native Messages API and uses <code>x-api-key</code>. Tests and refreshes are separate from generation and leave the selected rough-cut account as it is. Some providers require a model ID you enter by hand. A working connection still leaves you to check rough-cut support and the quality of the output.</p>
+<h2>Approving a rough cut</h2>
+<p>Before each generation, TalkTrim shows the account, model, and host that will receive the data and asks for your permission. Check the full address in the account settings. Permission covers that run, including its chunks, simultaneous requests, and limited retries. Changes to the account, model, address, project, or related options require a new confirmation. If you decline, that run sends no AI requests and your existing projects, suggestions, and exports remain. Connection tests, model refreshes, and Apple store features operate separately.</p>
+<p>If you approve, TalkTrim sends the caption text and IDs, selected pause and silence data, and summaries such as the distance to possible cut points and confidence scores. It also sends the edit intensity, output language, instructions, and model request settings. A multi-step run may send an intermediate edit plan and details used to refine it. A single run can split the work across simultaneous requests and send some of the same information again during limited retries.</p>
+<p>AI requests do not include original video, audio, or complete FCPXML. Any names or other personal details in the captions are sent with the text. Make sure you have the right to share them. If you cancel, contact the service about any copies it already received.</p>
+<p>If a request fails, check the connection, address, region, key, and balance with the service. If a model or account is gone, a key is missing, or an endpoint is incompatible, fix your settings and select the account and model again. Share only error codes with sensitive details removed.</p>
+<h2>Deleting data and making privacy requests</h2>
 <ul>
-<li>Go to Settings → AI &amp; Models → Model Management, choose a service, and add an account. For Model Studio, choose the region matching your account and key, check the HTTPS address, enter your own key, keep or add <code>qwen-plus</code>, and save. Check the actual operator of a dedicated or custom address.</li>
-<li>Explicitly choose the account and model you want in Production Rough Cut Account and Model. Adding, saving, refreshing, or testing an account does not automatically select it for production.</li>
-<li>Manage keys, tests, and addresses within the corresponding service account, including the initial DeepSeek account. Changing an address adds no protocol support.</li>
-<li>The actual address operator receives the request and any authentication key and may forward them. Check its identity, fees, terms, and data rules first.</li>
+<li>To remove a key from your Mac, open its account in Settings → AI &amp; Models → Accounts &amp; Keys. To revoke the key, use the provider’s site. Requests already in progress may continue after you remove the local key.</li>
+<li>Removing a service also removes the account’s local key, including for the initial DeepSeek account. If the key cannot be removed, the account stays so you can retry. If you remove a selected account or model, choose another valid one.</li>
+<li>Reset to Defaults restores preferences and clears the model selection. Service accounts, Keychain keys, project history, file bookmarks, and audio caches are retained.</li>
+<li>Use Finder or a similar tool to manage source projects, media, and exports. The app has no single control to erase all local data or delete individual suggestion-history entries. To remove app data or caches manually, quit the app and email us for help. App data, Keychain items, and backups may remain after uninstalling.</li>
 </ul>
-<p>Before each generation, check the displayed account, model, and receiving address’s host information; check the full address in its settings. Approval sends caption text and IDs, selected pause/silence/boundary summaries, editing preferences, task and request parameters, and, where needed, derived intermediate editing plans and refinement context. A generation may involve parallel requests, chunks, and bounded retries. Original video, audio, and complete FCPXML files are not uploaded as AI request content. Declining prevents that generation from sending and does not delete existing local projects or results. Every new generation needs new approval; other features retain their own access requirements.</p>
-<p>Depending on the service, validation can read the model list or send synthetic test content. Model refreshes and tests contact the corresponding configured address and send authentication information according to the protocol. These user-initiated operations are separate from generation approval and do not automatically select a different production account. A successful connection provides interface-level evidence, not completed rough-cut generation or editing-quality acceptance.</p>
-<p>Failures never silently switch to another account or provider. Check the address, region, network, key validity, and provider balance. If the selected account/model was removed, a required key is missing, or the selected model is incompatible, fix the configuration and select it again. Network requests may retry within limits; cancellation does not guarantee recall of sent data. Do not send keys to support. Share only the app’s sanitized error code, rather than a provider’s raw response.</p>
-<h2>Deletion and privacy requests</h2>
-<ul>
-<li>Remove a local API key from its account in Settings → AI &amp; Models → Accounts &amp; Keys. Provider-side revocation is separate; local deletion does not guarantee requests already started stop.</li>
-<li>Reset to Defaults restores ordinary preferences and clears the current model selection. Service accounts and Keychain keys are retained; project histories, bookmarks, and caches are not deleted.</li>
-<li>Removing a service, including the initial DeepSeek account, also deletes its local credential. A key-deletion failure retains the account for retry. If the selected account or model is deleted, choose a valid configuration again.</li>
-<li>Manage source projects, media, and exports through Finder or similar tools. The app has no control to erase all local data or delete individual history entries. For manual removal of app state/caches, first quit the app and contact the privacy channel for guidance appropriate to your installation. Uninstalling does not establish that all data, Keychain items, or backups have been cleared.</li>
-<li>For personal data already sent to DeepSeek’s official service, submit rights requests to <code>privacy@deepseek.com</code>; API assistance is available at <code>api-service@deepseek.com</code>. Model Studio users should use the official service and privacy channels applicable to their account; contact the actual operator of a custom service. TalkTrim cannot remotely delete these copies and does not guarantee approval of a request or completed deletion.</li>
-</ul>
-<h2>Trial and purchase support</h2>
-<p>TalkTrim offers a 14-day full-feature trial and a one-time Full Unlock, with no subscription or auto-renewal. Apple handles purchases and restoration. For store issues, provide the displayed error code and contact support. Do not send Apple passwords, payment-card details, or complete transaction credentials.</p>
-<h2>What to include when contacting us</h2>
-<p>Provide the TalkTrim, macOS, and Final Cut Pro versions, the steps that failed, and sanitized error codes. Redact personal information, project names, file paths, and account details from screenshots. Do not send API keys, passwords, private media, complete captions, or unredacted FCPXML. If a sample is needed, first agree on content rights and the minimum material required. Support correspondence enters your chosen support channel.</p>
-<p>Support data is managed under a rule of retention for 90 days after the issue is resolved, except for applicable legal obligations and unresolved disputes. The developer manages this manually, without automatic cleanup. This does not confirm any completed deletion or guarantee complete deletion of email-provider backups. Ask about your data or request deletion through the email above. We do not promise a fixed response time.</p>
+<p>TalkTrim cannot remotely delete data already sent to a provider. For copies the provider holds, contact it even if you have cancelled a run, cleared the cache, or uninstalled the app. For personal data sent to DeepSeek’s official service, contact <code>privacy@deepseek.com</code>. For API support, contact <code>api-service@deepseek.com</code>. For Model Studio, use the official channels for your account. For a custom service, contact the operator. The provider may ask you to verify your identity and will respond subject to applicable law and technical limits.</p>
+<p>For data TalkTrim handles directly, email us to request access, correction, or deletion of personal data, or to withdraw consent.</p>
+<h2>Trial and purchase</h2>
+<p>You can try all features free for 14 days. The trial ends with no automatic charge. Full Unlock is a one-time purchase with no subscription. Third-party AI usage costs are separate. Check the terms for the service you choose.</p>
+<p>Apple handles purchases and restores. If something goes wrong in the store, send us the error code shown on screen. Keep your Apple account password, card details, and full receipts private.</p>
+<h2>What to send when you need help</h2>
+<p>Tell us the TalkTrim, macOS, and Final Cut Pro versions and what you did before the problem. Include any error code with sensitive details removed. Hide project names in screenshots, and leave out raw responses from AI services.</p>
+<p>Before sharing screenshots, hide personal details, file paths, and account information. Please leave out passwords, keys, private media, full captions, and unredacted project files. If we need a sample, make sure you have the right to share it and send only what we need to help. Messages and attachments go to the support channel you use.</p>
+<p>We use support emails and attachments to resolve the issue you raise. The developer handles them manually under a 90-day retention policy that starts once the issue is resolved. Legal obligations or unresolved disputes may require us to keep them longer. Email providers may retain backups. You can email us to ask about your data or request deletion. Response times vary.</p>
 </article></main>
 <footer>Operator: Zhaolu Wang (individual developer)</footer>
 </body>
