@@ -30,7 +30,7 @@ font-size:.9em}footer{font-size:14px;color:var(--muted);border-top:1px solid var
 <a class="skip" href="#content">Skip to content</a>
 <header><span class="brand">TalkTrim</span><nav aria-label="Page navigation">
 <a href="privacy-en.html">Privacy Policy</a><a href="support-en.html">Support</a>
-<a href="privacy-zh.html" lang="zh-Hans">中文</a></nav></header>
+<a href="privacy-zh.html" lang="zh-Hans">Chinese</a></nav></header>
 <main id="content"><article>
 <h1>TalkTrim Privacy Policy</h1>
 <aside class="glance" aria-labelledby="at-a-glance">
@@ -42,8 +42,8 @@ font-size:.9em}footer{font-size:14px;color:var(--muted);border-top:1px solid var
 <li><strong>Supports FCPXML 1.9–1.15.</strong> Export a supported spoken-word project with existing captions from Final Cut Pro.</li>
 </ul>
 </aside>
-<p>Effective date: December 3, 2026.</p>
-<p>Last updated: December 3, 2026.</p>
+<p>Effective date: December 12, 2026.</p>
+<p>Last updated: December 12, 2026.</p>
 <p>Operator: Zhaolu Wang (individual developer)</p>
 <p>Support and privacy contact: <a rel="noreferrer" href="mailto:6666699999@live.com">6666699999@live.com</a></p>
 <h2>Scope</h2>
@@ -53,10 +53,11 @@ font-size:.9em}footer{font-size:14px;color:var(--muted);border-top:1px solid var
 <p>TalkTrim reads the files and existing captions you select on your Mac. AI requests do not include original video, audio, complete FCPXML, file paths, or file-access bookmarks. Exports go where you choose, and the source project stays intact.</p>
 <p>TalkTrim stores preferences, model and service addresses, file-access bookmarks, the last project’s location, suggestion history, review decisions, run summaries, and audio analysis caches on your Mac. History can contain personal information, including details in the reasons for suggested cuts. Project history has no automatic expiry. TalkTrim keeps up to five recent run summaries, separately from project history. Audio caches can be rebuilt and macOS may clear them. TalkTrim sets no fixed schedule for clearing them.</p>
 <h2>The AI services you can choose</h2>
-<p>The built-in options are DeepSeek, Zhipu AI, Volcengine Ark, Alibaba Cloud Model Studio, Moonshot AI (Kimi), MiniMax, Baidu Qianfan, Tencent Cloud Hunyuan, OpenAI, Anthropic Claude, Google Gemini, and xAI. You can also set up a custom OpenAI-compatible service.</p>
-<p>Choose the account and model you want under Production Rough Cut Account and Model. For example, you can choose <code>qwen-plus</code> on Alibaba Cloud Model Studio. Saving, refreshing, or testing an account leaves your production selection as it is. Rough-cut generation requires OpenAI-compatible Chat Completions. Remote addresses use HTTPS and <code>Authorization: Bearer</code> authentication. A custom service on this Mac can use a loopback address such as <code>localhost</code> over HTTP or HTTPS, with an optional API key. If you leave your selection as it is, TalkTrim keeps your existing DeepSeek setup. Its default is <code>https://api.deepseek.com</code> with <code>/chat/completions</code>. If something fails, TalkTrim keeps the selected account and service.</p>
+<p>TalkTrim uses a Bring-Your-Own-Key (BYOK) model. The app does not bundle cloud AI models or resell API credits. You can choose from supported regional AI providers (such as DeepSeek, Qwen / Alibaba Cloud Bailian, Doubao / Volcengine, Zhipu GLM, Kimi / Moonshot, MiniMax, Baidu Qianfan, Tencent Hunyuan) or configure a custom compatible endpoint with your own base URL, model name, and API key.</p>
+<p>When you approve AI analysis, your subtitle text and the editing details described below are sent directly to the endpoint you configured—never through a TalkTrim relay server. Your original audio and video files are never uploaded.</p>
+<p>Choose the account and model you want under Production Rough Cut Account and Model. For example, you can choose <code>qwen-plus</code> on Alibaba Cloud Model Studio. Saving, refreshing, or testing an account leaves your production selection as it is. Rough-cut generation requires a compatible Chat Completions endpoint. Remote addresses use HTTPS and <code>Authorization: Bearer</code> authentication. A custom service on this Mac can use a loopback address such as <code>localhost</code> over HTTP or HTTPS, with an optional API key. If you leave your selection as it is, TalkTrim keeps your existing DeepSeek setup. Its default is <code>https://api.deepseek.com</code> with <code>/chat/completions</code>. If something fails, TalkTrim keeps the selected account and service.</p>
 <p>The request and any key used to authenticate go to the address in use. An official address goes to its provider. At a custom address, the operator receives the request and may forward it to other services. Check the actual address, operator, region, and terms. A provider name, a region label, or a compatible protocol cannot identify who runs a custom address or which terms apply.</p>
-<p>Connection tests and model refreshes contact the address configured for that account and send any key required for authentication. A test may fetch a model list or send a sample instruction and model settings. It sends no project captions. The Anthropic Claude preset tests through the native Messages API and uses <code>x-api-key</code>. Tests and refreshes are separate from generation and leave the selected rough-cut account as it is. Some providers require a model ID you enter by hand. A working connection still leaves you to check rough-cut support and the quality of the output.</p>
+<p>Connection tests and model refreshes contact the address configured for that account and send any key required for authentication. A test may fetch a model list or send a sample instruction and model settings. It sends no project captions. Some presets test through the native Messages API and use <code>x-api-key</code>. Tests and refreshes are separate from generation and leave the selected rough-cut account as it is. Some providers require a model ID you enter by hand. A working connection still leaves you to check rough-cut support and the quality of the output.</p>
 <h2>What happens when you generate a cut</h2>
 <p>Before each generation, TalkTrim shows the account, model, and host that will receive the data and asks for your permission. Check the full address in the account settings. Permission covers that run, including its chunks, simultaneous requests, and limited retries. Changes to the account, model, address, project, or related options require a new confirmation. If you decline, that run sends no AI requests and your existing projects, suggestions, and exports remain. Connection tests, model refreshes, and Apple store features operate separately.</p>
 <p>If you approve, TalkTrim sends the caption text and IDs, selected pause and silence data, and summaries such as the distance to possible cut points and confidence scores. It also sends the edit intensity, output language, instructions, and model request settings. A multi-step run may send an intermediate edit plan and details used to refine it. A single run can split the work across simultaneous requests and send some of the same information again during limited retries.</p>
@@ -85,6 +86,6 @@ font-size:.9em}footer{font-size:14px;color:var(--muted);border-top:1px solid var
 <h2>Visiting this website</h2>
 <p>These pages are hosted on GitHub Pages. For security, GitHub logs and stores visitor IP addresses whether or not you are signed in. The pages have no ads, third-party analytics scripts, page-set cookies, forms, or user database. GitHub applies its own rules to visit data, and we have not verified a specific retention period. Any platform cookies depend on the host’s response. See the <a rel="noreferrer" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>. Email providers may also handle messages and backups under their own rules.</p>
 </article></main>
-<footer>Operator: Zhaolu Wang (individual developer)</footer>
+<footer>Operator: Zhaolu Wang (individual developer) · <a href="https://speechsub.ahzjjs.com/en.html">SpeechSub</a></footer>
 </body>
 </html>

@@ -42,8 +42,8 @@ font-size:.9em}footer{font-size:14px;color:var(--muted);border-top:1px solid var
 <li><strong>支持 FCPXML 1.9–1.15。</strong> 请从 Final Cut Pro 导出带有现成字幕的受支持口播项目。</li>
 </ul>
 </aside>
-<p>生效日期：2026年12月3日。</p>
-<p>最近更新：2026年12月3日。</p>
+<p>生效日期：2026年12月12日。</p>
+<p>最近更新：2026年12月12日。</p>
 <p>运营主体：王召露（个人开发者）</p>
 <p>支持及隐私联系：<a rel="noreferrer" href="mailto:6666699999@live.com">6666699999@live.com</a></p>
 <h2>适用范围</h2>
@@ -53,10 +53,11 @@ font-size:.9em}footer{font-size:14px;color:var(--muted);border-top:1px solid var
 <p>智剪在 Mac 上读取你选择的 FCPXML、已有字幕和引用的媒体。AI 请求不会附带原始视频、音频、完整 FCPXML、文件路径或文件访问书签。导出文件保存到你选的位置，源项目不会被覆盖。</p>
 <p>偏好、模型和服务地址、文件访问书签、最近项目的位置、建议历史、审核决定、运行摘要和可重建的音频缓存均存在本机。建议理由等历史内容可能包含个人信息。项目历史没有固定的自动到期时间。最近运行摘要最多保留五条，项目建议历史不受此限制。系统可能清理缓存，智剪未设置固定清理时间。</p>
 <h2>你选择的 AI 服务</h2>
-<p>内置服务包括 DeepSeek、智谱 AI、火山方舟、阿里云百炼、月之暗面 Kimi、MiniMax、百度千帆、腾讯混元、OpenAI、Anthropic Claude、Google Gemini 和 xAI。你也可以添加自定义 OpenAI 兼容服务。</p>
-<p>在“正式粗剪使用的账户与模型”中选定已配置的服务和模型，例如百炼的 <code>qwen-plus</code>。仅保存、刷新或测试账户不会更改选用的账户。正式粗剪需要与 OpenAI Chat Completions 兼容的接口。远程服务使用 HTTPS 和 <code>Authorization: Bearer</code>。如果在本机搭建兼容服务，可用 <code>localhost</code> 等回环地址和 HTTP 或 HTTPS，密钥可留空。未另行选择时会继续使用原有 DeepSeek 配置，默认通过 <code>https://api.deepseek.com</code> 的 <code>/chat/completions</code> 连接。遇到错误时，智剪不会自动换账户或服务商。</p>
+<p>智剪采用自带账户模式（BYOK），应用本身不内置大模型，也不代收模型调用费。你可以在设置中选择 DeepSeek、通义千问（阿里云百炼）、豆包（火山引擎）、智谱 GLM、Kimi（月之暗面）、MiniMax、百度千帆、腾讯混元等 AI 服务，或按需填写自定义兼容接口（仅填入服务地址、模型名称与个人 API Key）。</p>
+<p>确认开始分析后，应用会把当前字幕文本和下文列出的剪辑信息直接发送给你自行配置的 AI 服务接口，不经过智剪自建服务器中转，也不会上传你的原始音视频文件。</p>
+<p>在“正式粗剪使用的账户与模型”中选定已配置的服务和模型，例如百炼的 <code>qwen-plus</code>。仅保存、刷新或测试账户不会更改选用的账户。正式粗剪需要与 Chat Completions 兼容的接口。远程服务使用 HTTPS 和 <code>Authorization: Bearer</code>。如果在本机搭建兼容服务，可用 <code>localhost</code> 等回环地址和 HTTP 或 HTTPS，密钥可留空。未另行选择时会继续使用原有 DeepSeek 配置，默认通过 <code>https://api.deepseek.com</code> 的 <code>/chat/completions</code> 连接。遇到错误时，智剪不会自动换账户或服务商。</p>
 <p>请求和用于认证的密钥（如有）发往设置中实际使用的地址。官方地址由对应服务商接收，自定义地址由该地址的运营者接收，也可能被转发给其他服务。请事先核对实际地址、运营者、地域和适用条款。界面上的厂商名称、地域选项或接口兼容性无法确认自定义地址由谁运营，也无法确定它适用哪些条款。</p>
-<p>连接测试和刷新模型会联系你为该账户填写的地址，发送认证所需的密钥（如有）。测试可能读取模型列表，也可能发送专用测试指令和模型参数，不会发送项目字幕。Anthropic Claude 预设使用原生 Messages API 测试，认证用 <code>x-api-key</code>。测试和刷新单独触发，不会更改正式粗剪账户。部分服务需手动填写模型 ID，连通后仍需确认能否生成粗剪以及结果是否合用。</p>
+<p>连接测试和刷新模型会联系你为该账户填写的地址，发送认证所需的密钥（如有）。测试可能读取模型列表，也可能发送专用测试指令和模型参数，不会发送项目字幕。部分预设使用原生 Messages API 测试，认证用 <code>x-api-key</code>。测试和刷新单独触发，不会更改正式粗剪账户。部分服务需手动填写模型 ID，连通后仍需确认能否生成粗剪以及结果是否合用。</p>
 <h2>生成粗剪前，你会看到什么</h2>
 <p>每次生成前，弹窗会显示使用的账户、模型和接收地址的主机名，请你确认这一轮是否发送。可在账户设置里核对完整地址。确认只用于这次生成，包括分段、并行请求和有限次数的重试。若账户、模型、地址、项目或相关选项变化，需要按新配置重新确认。拒绝后，本次生成不会发送 AI 请求，已有项目、建议和导出文件仍在。连接测试、刷新模型和 Apple 商店等功能各自运行。</p>
 <p>同意生成后，智剪会发送字幕文字和编号、选定的停顿和静音信息，以及建议剪切点的距离、置信度等摘要。也会发送剪辑强度、输出语言、任务指令和模型请求设置。多阶段生成还可能发送中间剪辑计划和用于调整计划的相关信息。一次生成可能把内容拆开并行发送，有限次数的重试可能重复发送部分内容。</p>
@@ -85,6 +86,6 @@ font-size:.9em}footer{font-size:14px;color:var(--muted);border-top:1px solid var
 <h2>访问本网站</h2>
 <p>这些页面由 GitHub Pages 托管。为保障安全，GitHub 会记录并保存访问者的 IP 地址，无论你是否登录。页面本身不展示广告、不使用第三方统计脚本、不设置 Cookie，也没有表单或用户数据库。托管方按自己的规则处理访问数据，具体保留期限尚未核实，平台设置的 Cookie 以实际响应为准。请参阅 <a rel="noreferrer" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隐私声明</a>。邮箱服务商也可能按其规则处理邮件和备份。</p>
 </article></main>
-<footer>运营主体：王召露（个人开发者）</footer>
+<footer>运营主体：王召露（个人开发者） · <a href="https://speechsub.ahzjjs.com/">声幕</a></footer>
 </body>
 </html>
